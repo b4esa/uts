@@ -10,7 +10,6 @@ PROGRAM_STUDI_FT = [
     "Rekayasa Geologi", "Rekayasa Elektro", "Teknik CEK"
 ]
 
-
 def validasi_tanggal(tanggal_str):
     try:
         datetime.datetime.strptime(tanggal_str, '%d/%m/%Y')
@@ -94,8 +93,6 @@ def tambah_surat_masuk():
         except ValueError:
             print("Input tidak valid. Masukkan nomor.")
 
-    scan_surat = input("Link/Nama File Scan Surat (PDF/JPG): ")
-
     while True:
         batas_waktu = input("Batas waktu respon surat (dd/mm/yyyy, kosongkan jika tidak ada): ")
         if not batas_waktu or validasi_tanggal(batas_waktu):
@@ -121,41 +118,13 @@ def tambah_surat_masuk():
             "sifat": sifat_surat,
             "tujuan_detail": tujuan_surat,
             "klasifikasi": klasifikasi_surat,
-            "scan_link": scan_surat,
             "batas_waktu_respon": batas_waktu if batas_waktu else "-",
             "keterangan": keterangan
         }
     }
-    
+
     data_surat_masuk.append(surat_baru)
-    
-    print("\n" + "="*40)
-    print("✅ SURAT BERHASIL DIKIRIM KE KOTAK POS FT ULM!")
-    print(f"Nomor Arsip Sementara: {len(data_surat_masuk)}")
-    print("Surat Anda akan segera diproses.")
-    print("="*40)
-
-def tampilkan_data_surat():
-    print("\n" + "="*50)
-    print("           DAFTAR SURAT MASUK (ADMIN VIEW)")
-    print("="*50)
-    
-    if not data_surat_masuk:
-        print("Belum ada surat masuk.")
-        return
-
-    for i, surat in enumerate(data_surat_masuk):
-        print("-" * 50)
-        print(f"[{i+1}] ARSIP SEMENTARA (SUBMIT: {surat['waktu_submit']})")
-        print(f"Status: {surat['status']}")
-        print(f"Tujuan Prodi: {surat['tujuan_prodi']}")
-        print(f"Pengirim: {surat['pengirim']['nama']} ({surat['pengirim']['instansi']})")
-        print(f"No. Surat: {surat['detail_surat']['no_surat']}")
-        print(f"Perihal: {surat['detail_surat']['perihal']}")
-        print(f"Sifat: {surat['detail_surat']['sifat']}")
-        print(f"Batas Respon: {surat['detail_surat']['batas_waktu_respon']}")
-        print(f"Link Scan: {surat['detail_surat']['scan_link']}")
-    
+    print("\n✅ Surat berhasil dikirim!")
 
 def menu_utama():
     while True:
@@ -163,16 +132,13 @@ def menu_utama():
         print("   LAYANAN KOTAK POS FT ULM 📬")
         print("="*40)
         print("1. Kirim Surat Masuk (Pengirim)")
-        print("2. Tampilkan Data Surat (Simulasi Admin)")
-        print("3. Keluar")
+        print("2. Keluar")
         
-        pilihan = input("Masukkan pilihan Anda (1/2/3): ")
+        pilihan = input("Masukkan pilihan Anda (1/2): ")
         
         if pilihan == '1':
             tambah_surat_masuk()
         elif pilihan == '2':
-            tampilkan_data_surat()
-        elif pilihan == '3':
             print("Terima kasih. Program selesai.")
             break
         else:
